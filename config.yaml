@@ -31,6 +31,8 @@ siamese:
   lr: 0.0001
   loss: contrastive
   margin: 1.0
+  train_pairs: 15000
+  val_pairs: 3000
   output_dir: checkpoints/siamese/
 
 # Training - Prototypical Network
@@ -42,7 +44,7 @@ protonet:
   episodes_per_epoch: 100
   n_way: 5
   k_shot: 5
-  n_query: 15
+  n_query: 5
   lr: 0.001
   lr_scheduler: step
   lr_step_size: 20
@@ -62,6 +64,7 @@ augmentation:
 
 # Evaluation
 evaluation:
+  split: test
   n_episodes: 600
   shots: [1, 5, 10]
   n_way: 5
