@@ -3,7 +3,6 @@ Level 1: Baseline Trainer
 
 Standard supervised classification trainer.
 """
-import os
 import time
 from pathlib import Path
 from typing import Optional, Dict, Any
@@ -14,7 +13,6 @@ import torch.optim as optim
 from torch.utils.data import DataLoader
 from torch.optim.lr_scheduler import CosineAnnealingLR, StepLR
 from tqdm import tqdm
-import numpy as np
 
 
 class BaselineTrainer:

@@ -9,7 +9,6 @@ Usage:
     python run_experiments.py --config config.yaml --skip_training
 """
 import argparse
-import json
 import subprocess
 import sys
 from pathlib import Path
@@ -17,7 +16,6 @@ from typing import Dict, List
 
 import torch
 import numpy as np
-import matplotlib.pyplot as plt
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -26,10 +24,7 @@ from src.datasets import FlowersDataset, EpisodeSampler
 from src.models import BaselineClassifier, SiameseNetwork, PrototypicalNetwork
 from src.utils import set_seed, load_config, save_results, compute_few_shot_accuracy
 from src.utils.visualization import (
-    plot_learning_curves,
     plot_experiment_results,
-    plot_confusion_matrix,
-    plot_tsne,
 )
 
 

@@ -16,7 +16,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.datasets import FlowersDataset, EpisodeSampler
-from src.models import BaselineClassifier, SiameseNetwork, PrototypicalNetwork
+from src.models import BaselineClassifier, PrototypicalNetwork
 from src.utils import set_seed, load_config, compute_few_shot_accuracy
 
 
@@ -66,7 +66,7 @@ def main(args):
         model = model.to(device)
         model.eval()
         
-        print(f"\nBaseline (ResNet18, nearest-prototype):")
+        print("\nBaseline (ResNet18, nearest-prototype):")
         print(f"{'Shot':<10} {'Accuracy':>12} {'95% CI':>12}")
         print("-" * 35)
         

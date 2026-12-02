@@ -5,7 +5,7 @@ Core few-shot learning model that classifies by proximity to class prototypes.
 
 Reference: Snell et al. "Prototypical Networks for Few-shot Learning" (NeurIPS 2017)
 """
-from typing import Optional, Tuple
+from typing import Tuple
 
 import torch
 import torch.nn as nn
