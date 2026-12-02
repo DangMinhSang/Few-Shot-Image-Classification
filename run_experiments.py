@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from src.datasets import FlowersDataset, EpisodeSampler
 from src.models import BaselineClassifier, SiameseNetwork, PrototypicalNetwork
-from src.utils import set_seed, load_config, save_results, compute_few_shot_accuracy
+from src.utils import set_seed, load_config, save_results, compute_few_shot_accuracy, get_eval_split
 from src.utils.visualization import (
     plot_experiment_results,
 )
@@ -224,32 +224,32 @@ def main(args):
     print("EVALUATING ALL MODELS")
     print("="*60)
 
-    val_dataset = FlowersDataset(root=data_dir, split='val', image_size=image_size)
+    eval_dataset = FlowersDataset(root=data_dir, split=get_eval_split(config), image_size=image_size)
     all_results = {}
 
     baseline_ckpt = 'checkpoints/baseline/best_model.pth'
     if Path(baseline_ckpt).exists():
         print("\nBaseline (ResNet18):")
         all_results['ResNet18'] = evaluate_baseline_fewshot(
-            baseline_ckpt, val_dataset, n_way, shots, n_query, n_episodes, device, image_size)
+            baseline_ckpt, eval_dataset, n_way, shots, n_query, n_episodes, device, image_size)
 
     siamese_ckpt = 'checkpoints/siamese/best_model.pth'
     if Path(siamese_ckpt).exists():
         print("\nSiamese Network:")
         all_results['Siamese'] = evaluate_siamese_fewshot(
-            siamese_ckpt, val_dataset, n_way, shots, n_query, n_episodes, device, image_size)
+            siamese_ckpt, eval_dataset, n_way, shots, n_query, n_episodes, device, image_size)
 
     protonet_ckpt = 'checkpoints/protonet/best_model.pth'
     if Path(protonet_ckpt).exists():
         print("\nPrototypical Network:")
         all_results['ProtoNet'] = evaluate_protonet(
-            protonet_ckpt, val_dataset, n_way, shots, n_query, n_episodes, device, image_size)
+            protonet_ckpt, eval_dataset, n_way, shots, n_query, n_episodes, device, image_size)
 
     protonet_aug_ckpt = 'checkpoints/protonet_aug/best_model.pth'
     if Path(protonet_aug_ckpt).exists():
         print("\nProtoNet + Augmentation:")
         all_results['ProtoNet+Aug'] = evaluate_protonet(
-            protonet_aug_ckpt, val_dataset, n_way, shots, n_query, n_episodes, device, image_size)
+            protonet_aug_ckpt, eval_dataset, n_way, shots, n_query, n_episodes, device, image_size)
 
     if not all_results:
         print("No trained models found. Run with --skip_training=False first.")
