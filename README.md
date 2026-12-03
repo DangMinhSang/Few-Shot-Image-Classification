@@ -3,7 +3,6 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![CI](https://github.com/DangMinhSang/Few-Shot-Image-Classification/actions/workflows/ci.yml/badge.svg)](https://github.com/DangMinhSang/Few-Shot-Image-Classification/actions/workflows/ci.yml)
 
 Few-shot image classification on the [Oxford Flowers 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/) dataset. The project compares three learning strategies on the same data — a supervised **baseline**, a **Siamese network** trained on pairs, and a **Prototypical Network** trained episodically — and evaluates all of them under an identical N-way K-shot protocol.
 
@@ -164,7 +163,7 @@ pytest -q
 ruff check .
 ```
 
-Tests cover metric math, loss behaviour, model output shapes, the episode sampler, config loading, and the figure generator. They run on CPU and need no dataset download. GitHub Actions runs them on every push and pull request.
+Tests cover metric math, loss behaviour, model output shapes, the episode sampler, config loading, and the figure generator. They run on CPU and need no dataset download.
 
 ---
 
