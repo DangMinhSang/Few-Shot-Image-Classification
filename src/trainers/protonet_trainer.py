@@ -5,7 +5,7 @@ Episodic training for few-shot learning.
 """
 import time
 from pathlib import Path
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional
 
 import torch
 import torch.nn as nn
@@ -120,7 +120,6 @@ class ProtoNetTrainer:
         
         self.model.eval()
         total_loss = 0.0
-        total_acc = 0.0
         accs = []
         
         for i in range(n_episodes):

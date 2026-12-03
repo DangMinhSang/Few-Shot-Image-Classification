@@ -1,7 +1,6 @@
 """
 Level 2: Siamese Network Trainer
 """
-import time
 from pathlib import Path
 from typing import Dict, Any, Optional
 

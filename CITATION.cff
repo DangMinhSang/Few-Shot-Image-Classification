@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Few-Shot Image Classification on Oxford Flowers 102"
+authors:
+  - family-names: Dang
+    given-names: Minh Sang
+year: 2026
+license: MIT
+type: software

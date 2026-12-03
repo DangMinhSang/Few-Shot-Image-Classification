@@ -4,7 +4,7 @@ Level 2: Siamese Network
 Learns a similarity metric between pairs of images.
 Supports both Contrastive Loss and Triplet Loss.
 """
-from typing import Optional, Tuple
+from typing import Tuple
 
 import torch
 import torch.nn as nn

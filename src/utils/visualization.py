@@ -1,8 +1,7 @@
 """
 Visualization utilities.
 """
-from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -250,7 +249,7 @@ def plot_experiment_results(
         cis = [results[model_name].get(f'{s}-shot', {}).get('ci95', 0) * 100 for s in shots]
         
         offset = (i - len(models) / 2 + 0.5) * width
-        bars = ax.bar(
+        ax.bar(
             x + offset, accs, width * 0.9,
             label=model_name, color=colors[i % len(colors)], alpha=0.85
         )

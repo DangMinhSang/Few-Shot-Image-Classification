@@ -71,7 +71,6 @@ class TripletLoss(nn.Module):
         pairwise_dist: torch.Tensor,
     ) -> torch.Tensor:
         """Hard triplet mining: hardest positive + hardest negative."""
-        B = embeddings.size(0)
         labels_equal = labels.unsqueeze(0) == labels.unsqueeze(1)  # (B, B)
         
         # Hardest positive: max distance within same class
@@ -92,6 +91,7 @@ class TripletLoss(nn.Module):
         pairwise_dist: torch.Tensor,
     ) -> torch.Tensor:
         """All valid triplets averaged."""
+        B = embeddings.size(0)
         labels_equal = labels.unsqueeze(0) == labels.unsqueeze(1)  # (B, B)
         
         # All (i, j) distances where i != j

@@ -42,15 +42,17 @@ def main(args):
     val_base = FlowersDataset(root=data_dir, split='val', image_size=image_size)
     
     # Create Siamese datasets
+    train_pairs = siamese_cfg.get('train_pairs', 15000)
+    val_pairs = siamese_cfg.get('val_pairs', 3000)
     train_dataset = SiameseDataset(
         class_to_samples=train_base.class_to_samples,
-        n_pairs=15000,
+        n_pairs=train_pairs,
         positive_ratio=0.5,
         image_size=image_size,
     )
     val_dataset = SiameseDataset(
         class_to_samples=val_base.class_to_samples,
-        n_pairs=3000,
+        n_pairs=val_pairs,
         positive_ratio=0.5,
         image_size=image_size,
     )
@@ -99,7 +101,7 @@ def main(args):
         'history': history,
     }, str(results_dir / 'siamese_history.json'))
     
-    fig = plot_learning_curves(history, title='Siamese Network',
+    plot_learning_curves(history, title='Siamese Network',
                                save_path=str(results_dir / 'siamese_learning_curves.png'))
     
     print(f"\nSiamese Training Complete! Best Val Loss: {trainer.best_val_loss:.4f}")

@@ -9,7 +9,6 @@ Usage:
     python run_experiments.py --config config.yaml --skip_training
 """
 import argparse
-import json
 import subprocess
 import sys
 from pathlib import Path
@@ -17,20 +16,29 @@ from typing import Dict, List
 
 import torch
 import numpy as np
-import matplotlib.pyplot as plt
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 
 from src.datasets import FlowersDataset, EpisodeSampler
 from src.models import BaselineClassifier, SiameseNetwork, PrototypicalNetwork
-from src.utils import set_seed, load_config, save_results, compute_few_shot_accuracy
+from src.utils import set_seed, load_config, save_results, compute_few_shot_accuracy, get_eval_split
 from src.utils.visualization import (
-    plot_learning_curves,
     plot_experiment_results,
-    plot_confusion_matrix,
-    plot_tsne,
 )
+
+
+
+def _load_ckpt(path, device):
+    """Load a checkpoint produced by this repo (trusted local file).
+
+    weights_only=True covers tensor-only checkpoints; ProtoNet checkpoints also
+    embed a config dict, so fall back to the default loader for those.
+    """
+    try:
+        return torch.load(path, map_location=device, weights_only=True)
+    except Exception:
+        return torch.load(path, map_location=device)
 
 
 def evaluate_baseline_fewshot(
@@ -44,7 +52,7 @@ def evaluate_baseline_fewshot(
     image_size: int = 224,
 ) -> Dict:
     """Evaluate baseline in few-shot regime using nearest-prototype."""
-    ckpt = torch.load(model_path, map_location=device)
+    ckpt = _load_ckpt(model_path, device)
     num_classes = val_dataset.num_classes
     model = BaselineClassifier(num_classes=num_classes, backbone_name='resnet18', pretrained=False)
     model.load_state_dict(ckpt['model_state_dict'])
@@ -93,10 +101,11 @@ def evaluate_siamese_fewshot(
     n_episodes: int,
     device: torch.device,
     image_size: int = 224,
+    embedding_dim: int = 256,
 ) -> Dict:
     """Evaluate Siamese Network in few-shot regime."""
-    ckpt = torch.load(model_path, map_location=device)
-    model = SiameseNetwork(backbone_name='resnet18', pretrained=False, embedding_dim=256)
+    ckpt = _load_ckpt(model_path, device)
+    model = SiameseNetwork(backbone_name='resnet18', pretrained=False, embedding_dim=embedding_dim)
     model.load_state_dict(ckpt['model_state_dict'])
     model = model.to(device)
     model.eval()
@@ -144,11 +153,12 @@ def evaluate_protonet(
     device: torch.device,
     image_size: int = 224,
     distance: str = 'euclidean',
+    embedding_dim: int = 256,
 ) -> Dict:
     """Evaluate ProtoNet in few-shot regime."""
-    ckpt = torch.load(model_path, map_location=device)
+    ckpt = _load_ckpt(model_path, device)
     model = PrototypicalNetwork(backbone_name='resnet18', pretrained=False,
-                                embedding_dim=256, distance=distance)
+                                embedding_dim=embedding_dim, distance=distance)
     model.load_state_dict(ckpt['model_state_dict'])
     model = model.to(device)
     model.eval()
@@ -229,32 +239,39 @@ def main(args):
     print("EVALUATING ALL MODELS")
     print("="*60)
 
-    val_dataset = FlowersDataset(root=data_dir, split='val', image_size=image_size)
+    eval_dataset = FlowersDataset(root=data_dir, split=get_eval_split(config), image_size=image_size)
     all_results = {}
 
-    baseline_ckpt = 'checkpoints/baseline/best_model.pth'
+    def _ckpt_path(block: str, suffix: str = '') -> str:
+        out_dir = config.get(block, {}).get('output_dir', f'checkpoints/{block}/').rstrip('/')
+        return f'{out_dir}{suffix}/best_model.pth'
+
+    baseline_ckpt = _ckpt_path('baseline')
     if Path(baseline_ckpt).exists():
         print("\nBaseline (ResNet18):")
         all_results['ResNet18'] = evaluate_baseline_fewshot(
-            baseline_ckpt, val_dataset, n_way, shots, n_query, n_episodes, device, image_size)
+            baseline_ckpt, eval_dataset, n_way, shots, n_query, n_episodes, device, image_size)
 
-    siamese_ckpt = 'checkpoints/siamese/best_model.pth'
+    siamese_ckpt = _ckpt_path('siamese')
     if Path(siamese_ckpt).exists():
         print("\nSiamese Network:")
         all_results['Siamese'] = evaluate_siamese_fewshot(
-            siamese_ckpt, val_dataset, n_way, shots, n_query, n_episodes, device, image_size)
+            siamese_ckpt, eval_dataset, n_way, shots, n_query, n_episodes, device, image_size,
+            embedding_dim=config.get('siamese', {}).get('embedding_dim', 256))
 
-    protonet_ckpt = 'checkpoints/protonet/best_model.pth'
+    protonet_ckpt = _ckpt_path('protonet')
     if Path(protonet_ckpt).exists():
         print("\nPrototypical Network:")
         all_results['ProtoNet'] = evaluate_protonet(
-            protonet_ckpt, val_dataset, n_way, shots, n_query, n_episodes, device, image_size)
+            protonet_ckpt, eval_dataset, n_way, shots, n_query, n_episodes, device, image_size,
+            embedding_dim=config.get('protonet', {}).get('embedding_dim', 256))
 
-    protonet_aug_ckpt = 'checkpoints/protonet_aug/best_model.pth'
+    protonet_aug_ckpt = _ckpt_path('protonet', '_aug')
     if Path(protonet_aug_ckpt).exists():
         print("\nProtoNet + Augmentation:")
         all_results['ProtoNet+Aug'] = evaluate_protonet(
-            protonet_aug_ckpt, val_dataset, n_way, shots, n_query, n_episodes, device, image_size)
+            protonet_aug_ckpt, eval_dataset, n_way, shots, n_query, n_episodes, device, image_size,
+            embedding_dim=config.get('protonet', {}).get('embedding_dim', 256))
 
     if not all_results:
         print("No trained models found. Run with --skip_training=False first.")

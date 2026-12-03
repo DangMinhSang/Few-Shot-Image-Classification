@@ -1,12 +1,9 @@
 """
 Oxford Flowers 102 Dataset Loader
 """
-import os
-import json
 from pathlib import Path
 from typing import Optional, Tuple, List, Dict
 
-import numpy as np
 from PIL import Image
 import torch
 from torch.utils.data import Dataset

@@ -27,11 +27,10 @@ import torch
 sys.path.insert(0, str(Path().absolute().parent))
 
 from src.datasets import FlowersDataset, EpisodeSampler
-from src.models import BaselineClassifier, SiameseNetwork, PrototypicalNetwork
-from src.utils import set_seed, compute_few_shot_accuracy
+from src.models import PrototypicalNetwork
+from src.utils import set_seed
 from src.utils.visualization import (
     plot_learning_curves,
-    plot_confusion_matrix,
     plot_tsne,
     plot_episode,
     plot_experiment_results,
@@ -136,7 +135,7 @@ if all_results:
 protonet_ckpt = Path('../checkpoints/protonet/best_model.pth')
 
 if protonet_ckpt.exists():
-    ckpt = torch.load(str(protonet_ckpt), map_location=device)
+    ckpt = torch.load(str(protonet_ckpt), map_location=device, weights_only=True)
     model = PrototypicalNetwork(
         backbone_name='resnet18', pretrained=False,
         embedding_dim=256, distance='euclidean'

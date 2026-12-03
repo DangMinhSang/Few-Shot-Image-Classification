@@ -123,7 +123,7 @@ def main(args):
     )
     
     print(f"\n{'='*50}")
-    print(f"Baseline Training Complete")
+    print("Baseline Training Complete")
     print(f"Best Val Accuracy: {trainer.best_val_acc:.4f} ({trainer.best_val_acc*100:.2f}%)")
     print(f"Results saved to {results_dir}/")
     

@@ -5,9 +5,8 @@ Generates N-way K-shot episodes with Q query samples per class.
 """
 import random
 from dataclasses import dataclass
-from typing import List, Tuple, Optional, Dict
+from typing import List, Optional, Dict
 
-import numpy as np
 from PIL import Image
 import torch
 from torch.utils.data import Dataset

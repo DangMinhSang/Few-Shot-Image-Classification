@@ -3,7 +3,6 @@ Level 1: Baseline Trainer
 
 Standard supervised classification trainer.
 """
-import os
 import time
 from pathlib import Path
 from typing import Optional, Dict, Any
@@ -14,7 +13,6 @@ import torch.optim as optim
 from torch.utils.data import DataLoader
 from torch.optim.lr_scheduler import CosineAnnealingLR, StepLR
 from tqdm import tqdm
-import numpy as np
 
 
 class BaselineTrainer:
@@ -199,7 +197,7 @@ class BaselineTrainer:
     
     def load_checkpoint(self, filename: str) -> Dict:
         """Load model checkpoint."""
-        ckpt = torch.load(self.output_dir / filename, map_location=self.device)
+        ckpt = torch.load(self.output_dir / filename, map_location=self.device, weights_only=True)
         self.model.load_state_dict(ckpt['model_state_dict'])
         self.optimizer.load_state_dict(ckpt['optimizer_state_dict'])
         return ckpt

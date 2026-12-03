@@ -3,7 +3,7 @@ Backbone feature extractors.
 
 Supports: ResNet18, ResNet50, EfficientNet-B0, ViT-B/16
 """
-from typing import Optional, Tuple
+from typing import Tuple
 
 import torch
 import torch.nn as nn

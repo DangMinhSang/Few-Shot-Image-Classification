@@ -13,6 +13,11 @@ def load_config(config_path: str) -> Dict[str, Any]:
     return config
 
 
+def get_eval_split(config: Dict[str, Any]) -> str:
+    """Return the evaluation split from config, defaulting to 'test'."""
+    return config.get('evaluation', {}).get('split', 'test')
+
+
 def save_results(results: Dict[str, Any], output_path: str):
     """Save results dict to JSON."""
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)

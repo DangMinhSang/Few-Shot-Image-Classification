@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from src.datasets import FlowersDataset, EpisodeSampler
 from src.models import PrototypicalNetwork
 from src.trainers import ProtoNetTrainer
-from src.utils import set_seed, load_config, save_results, compute_few_shot_accuracy
+from src.utils import set_seed, load_config, save_results, compute_few_shot_accuracy, get_eval_split
 from src.utils.visualization import plot_learning_curves
 
 
@@ -117,12 +117,14 @@ def main(args):
     print("\nRunning final evaluation (600 episodes)...")
     eval_cfg = config.get('evaluation', {})
     shots = eval_cfg.get('shots', [1, 5, 10])
-    
+
+    eval_base = FlowersDataset(root=data_dir, split=get_eval_split(config), image_size=image_size)
+
     final_results = {'model': f'protonet{suffix}', 'config': proto_cfg}
     for shot in shots:
         eval_sampler = EpisodeSampler(
-            class_to_samples=val_base.class_to_samples,
-            idx_to_class=val_base.idx_to_class,
+            class_to_samples=eval_base.class_to_samples,
+            idx_to_class=eval_base.idx_to_class,
             n_way=n_way,
             k_shot=shot,
             n_query=n_query,
