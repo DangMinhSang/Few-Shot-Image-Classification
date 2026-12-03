@@ -1,4 +1,4 @@
-# 🌸 Few-Shot Image Classification — Oxford Flowers 102
+# Few-Shot Image Classification — Oxford Flowers 102
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org)
@@ -9,7 +9,7 @@ Few-shot image classification on the [Oxford Flowers 102](https://www.robots.ox.
 
 ---
 
-## 📊 Results at a glance
+## Results at a glance
 
 5-way classification accuracy with **95% confidence intervals**, evaluated on the held-out `test` split over 300 episodes. Higher is better.
 
@@ -26,7 +26,7 @@ Few-shot image classification on the [Oxford Flowers 102](https://www.robots.ox.
 
 ---
 
-## 🔍 What it does
+## What it does
 
 | Approach | Idea |
 |----------|------|
@@ -36,7 +36,7 @@ Few-shot image classification on the [Oxford Flowers 102](https://www.robots.ox.
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -60,7 +60,7 @@ $$P(y=c \mid x) = \frac{\exp\!\left(-d(f_\phi(x), p_c)\right)}{\sum_{c'} \exp\!\
 
 ---
 
-## 🌺 Dataset
+## Dataset
 
 [Oxford Flowers 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/) — 102 flower categories, high intra-class variation.
 
@@ -74,7 +74,7 @@ Downloaded and re-organized into `class_name/image.jpg` folders by `scripts/down
 
 ---
 
-## 📦 Installation
+## Installation
 
 ```bash
 git clone https://github.com/DangMinhSang/Few-Shot-Image-Classification.git
@@ -91,7 +91,7 @@ Requires Python 3.10+ and PyTorch 2.0+. Training runs on CPU or CUDA automatical
 
 ---
 
-## 🚀 Quickstart
+## Quickstart
 
 The showcase configuration runs in roughly 30–45 minutes on a single RTX 3060 Laptop GPU:
 
@@ -113,7 +113,7 @@ Results land in `results/all_results.json` and `results/comparison_table.csv`.
 
 ---
 
-## 🔬 Reproducibility
+## Reproducibility
 
 | | |
 |---|---|
@@ -128,7 +128,7 @@ Checkpoints are selected by best validation performance: baseline at epoch 17/20
 
 ---
 
-## 📁 Project structure
+## Project structure
 
 ```
 ├── configs/
@@ -156,7 +156,7 @@ Checkpoints are selected by best validation performance: baseline at epoch 17/20
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 pip install pytest ruff
@@ -168,7 +168,7 @@ Tests cover metric math, loss behaviour, model output shapes, the episode sample
 
 ---
 
-## ⚠️ Limitations & roadmap
+## Limitations & roadmap
 
 - **Small training split.** Oxford Flowers provides only 10 images per class for training, so ProtoNet is trained with 5-query episodes. Results are meant to compare methods, not to be a state-of-the-art claim.
 - **Moderate evaluation budget.** 300 episodes gives honest confidence intervals without a long run.
@@ -186,7 +186,7 @@ Then copy `results/all_results.json` and regenerated figures back into the repo.
 
 ---
 
-## 🙏 Citation
+## Citation
 
 If you use this code, please cite it as described in [`CITATION.cff`](CITATION.cff):
 
@@ -199,6 +199,6 @@ If you use this code, please cite it as described in [`CITATION.cff`](CITATION.c
 }
 ```
 
-## 📄 License
+## License
 
 Released under the [MIT License](LICENSE).
