@@ -18,6 +18,7 @@ Few-shot image classification on the [Oxford Flowers 102](https://www.robots.ox.
 | ResNet18 baseline (nearest-prototype) | 93.48 ± 0.68% | 97.75 ± 0.27% | 98.17 ± 0.23% |
 | Siamese (contrastive) | 79.36 ± 1.41% | 85.67 ± 1.06% | 86.67 ± 0.99% |
 | ProtoNet | 55.96 ± 1.48% | 63.32 ± 1.19% | 65.64 ± 1.28% |
+| ProtoNet + support augmentation (15 epochs) | 46.37 ± 1.05% | 53.16 ± 1.06% | 54.23 ± 1.04% |
 
 ![Model comparison](docs/figures/model_comparison.png)
 
@@ -123,7 +124,7 @@ Results land in `results/all_results.json` and `results/comparison_table.csv`.
 | Hardware | NVIDIA RTX 3060 Laptop (6 GB), PyTorch 2.5.1 + CUDA 12.1 |
 | Runtime | ~20 minutes (training) + ~25 minutes (evaluation) |
 
-Checkpoints are selected by best validation performance: baseline at epoch 17/20, Siamese at epoch 7/20, ProtoNet at epoch 22/40 (its best validation accuracy). Every number in this README comes from evaluating these checkpoints on the `test` split with 300 episodes.
+Checkpoints are selected by best validation performance: baseline at epoch 17/20, Siamese at epoch 7/20, ProtoNet at epoch 22/40, and ProtoNet+Augmentation at epoch 10/15 (a shorter run). Every number in this README comes from evaluating these checkpoints on the `test` split with 300 episodes.
 
 ---
 
