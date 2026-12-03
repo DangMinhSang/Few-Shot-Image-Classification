@@ -47,3 +47,6 @@ Thumbs.db
 
 # Docs figures are tracked
 !docs/figures/*.png
+
+# Agent scratch
+.superpowers/
