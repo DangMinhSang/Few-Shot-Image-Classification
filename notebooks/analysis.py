@@ -135,7 +135,7 @@ if all_results:
 protonet_ckpt = Path('../checkpoints/protonet/best_model.pth')
 
 if protonet_ckpt.exists():
-    ckpt = torch.load(str(protonet_ckpt), map_location=device)
+    ckpt = torch.load(str(protonet_ckpt), map_location=device, weights_only=True)
     model = PrototypicalNetwork(
         backbone_name='resnet18', pretrained=False,
         embedding_dim=256, distance='euclidean'

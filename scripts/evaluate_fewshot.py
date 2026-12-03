@@ -36,7 +36,7 @@ def main(args):
     print(f"Evaluating on {args.split}: {val_dataset.num_classes} classes")
     
     # Load model
-    ckpt = torch.load(args.checkpoint, map_location=device)
+    ckpt = torch.load(args.checkpoint, map_location=device, weights_only=True)
     
     if args.model == 'protonet':
         model = PrototypicalNetwork(backbone_name='resnet18', pretrained=False,

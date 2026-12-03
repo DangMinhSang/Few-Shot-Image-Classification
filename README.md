@@ -11,14 +11,13 @@ Few-shot image classification on the [Oxford Flowers 102](https://www.robots.ox.
 
 ## 📊 Results at a glance
 
-5-way classification accuracy with **95% confidence intervals**, evaluated on the held-out `test` split over {{N_EPISODES}} episodes. Higher is better.
+5-way classification accuracy with **95% confidence intervals**, evaluated on the held-out `test` split over 300 episodes. Higher is better.
 
 | Model | 1-shot | 5-shot | 10-shot |
 |-------|--------|--------|---------|
-| ResNet18 baseline (nearest-prototype) | {{R_1}} | {{R_5}} | {{R_10}} |
-| Siamese (contrastive) | {{S_1}} | {{S_5}} | {{S_10}} |
-| ProtoNet | {{P_1}} | {{P_5}} | {{P_10}} |
-| ProtoNet + support augmentation | {{PA_1}} | {{PA_5}} | {{PA_10}} |
+| ResNet18 baseline (nearest-prototype) | 93.48 ± 0.68% | 97.75 ± 0.27% | 98.17 ± 0.23% |
+| Siamese (contrastive) | 79.36 ± 1.41% | 85.67 ± 1.06% | 86.67 ± 0.99% |
+| ProtoNet | 55.96 ± 1.48% | 63.32 ± 1.19% | 65.64 ± 1.28% |
 
 ![Model comparison](docs/figures/model_comparison.png)
 
@@ -120,11 +119,11 @@ Results land in `results/all_results.json` and `results/comparison_table.csv`.
 | Seed | `42` (Python, NumPy, PyTorch, CUDA) |
 | Config | [`configs/moderate.yaml`](configs/moderate.yaml) |
 | Training | Baseline 20 epochs · Siamese 20 epochs · ProtoNet 40 epochs × 50 episodes |
-| Evaluation | {{N_EPISODES}} episodes, 5-way, 15 queries/class, `test` split |
+| Evaluation | 300 episodes, 5-way, 15 queries/class, `test` split |
 | Hardware | NVIDIA RTX 3060 Laptop (6 GB), PyTorch 2.5.1 + CUDA 12.1 |
-| Runtime | ~{{RUNTIME}} minutes end-to-end |
+| Runtime | ~20 minutes (training) + ~25 minutes (evaluation) |
 
-Every number in this README comes from `results/all_results.json` produced by this configuration.
+Checkpoints are selected by best validation performance: baseline at epoch 17/20, Siamese at epoch 7/20, ProtoNet at epoch 22/40 (its best validation accuracy). Every number in this README comes from evaluating these checkpoints on the `test` split with 300 episodes.
 
 ---
 
@@ -171,7 +170,7 @@ Tests cover metric math, loss behaviour, model output shapes, the episode sample
 ## ⚠️ Limitations & roadmap
 
 - **Small training split.** Oxford Flowers provides only 10 images per class for training, so ProtoNet is trained with 5-query episodes. Results are meant to compare methods, not to be a state-of-the-art claim.
-- **Moderate evaluation budget.** {{N_EPISODES}} episodes gives honest confidence intervals without a long run.
+- **Moderate evaluation budget.** 300 episodes gives honest confidence intervals without a long run.
 - **Roadmap:** longer training and larger backbones; more shots; comparison with MAML / matching networks.
 
 ### Scaling up

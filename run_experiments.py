@@ -28,6 +28,19 @@ from src.utils.visualization import (
 )
 
 
+
+def _load_ckpt(path, device):
+    """Load a checkpoint produced by this repo (trusted local file).
+
+    weights_only=True covers tensor-only checkpoints; ProtoNet checkpoints also
+    embed a config dict, so fall back to the default loader for those.
+    """
+    try:
+        return torch.load(path, map_location=device, weights_only=True)
+    except Exception:
+        return torch.load(path, map_location=device)
+
+
 def evaluate_baseline_fewshot(
     model_path: str,
     val_dataset: FlowersDataset,
@@ -39,7 +52,7 @@ def evaluate_baseline_fewshot(
     image_size: int = 224,
 ) -> Dict:
     """Evaluate baseline in few-shot regime using nearest-prototype."""
-    ckpt = torch.load(model_path, map_location=device)
+    ckpt = _load_ckpt(model_path, device)
     num_classes = val_dataset.num_classes
     model = BaselineClassifier(num_classes=num_classes, backbone_name='resnet18', pretrained=False)
     model.load_state_dict(ckpt['model_state_dict'])
@@ -91,7 +104,7 @@ def evaluate_siamese_fewshot(
     embedding_dim: int = 256,
 ) -> Dict:
     """Evaluate Siamese Network in few-shot regime."""
-    ckpt = torch.load(model_path, map_location=device)
+    ckpt = _load_ckpt(model_path, device)
     model = SiameseNetwork(backbone_name='resnet18', pretrained=False, embedding_dim=embedding_dim)
     model.load_state_dict(ckpt['model_state_dict'])
     model = model.to(device)
@@ -143,7 +156,7 @@ def evaluate_protonet(
     embedding_dim: int = 256,
 ) -> Dict:
     """Evaluate ProtoNet in few-shot regime."""
-    ckpt = torch.load(model_path, map_location=device)
+    ckpt = _load_ckpt(model_path, device)
     model = PrototypicalNetwork(backbone_name='resnet18', pretrained=False,
                                 embedding_dim=embedding_dim, distance=distance)
     model.load_state_dict(ckpt['model_state_dict'])
